@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Sparkle & Bead Co.</title>
+  <!-- Load Bootstrap 5 for clean buttons and grids -->
+  <link href="https://jsdelivr.net" rel="stylesheet">
+  <style>
+    /* MAIN BACKGROUND: Soft earthy gold background */
+    body {
+      background-color: #f7f3ed; 
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+    
+    /* TOP MENU BAR: Rich Pervenche Blue-Lavender */
+    .navbar {
+      background-color: #728dbc !important; 
+    }
+    
+    /* TITLE BANNER: Soft Sand Accent #c7b091 */
+    .header-banner {
+      background-color: #c7b091;
+      color: white;
+      text-align: center;
+      padding: 40px 20px;
+      margin-bottom: 30px;
+      border-bottom: 4px dashed #728dbc; /* Pervenche dashed details */
+      text-shadow: 1px 1px 3px rgba(0,0,0,0.1);
+    }
+    
+    /* CARDS STRUCTURE: Clean layouts with subtle golden-sand border accents */
+    .product-card {
+      background: white;
+      border: 1px solid #e5dcce;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 4px 12px rgba(199, 176, 145, 0.15);
+      transition: transform 0.2s;
+    }
+    .product-card:hover {
+      transform: translateY(-5px);
+    }
+    .product-image-box {
+      background-color: #f1ede6;
+      height: 200px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 3.5rem;
+    }
+    
+    /* CARD ELEMENTS TEXT */
+    .product-name {
+      color: #5b739c; /* Darker Pervenche tone for readability */
+    }
+    .price-tag {
+      color: #b39369; /* Rich golden text */
+    }
+
+    /* BUY BUTTONS: Clickable fields matching the main themes */
+    .btn-buy {
+      background-color: #728dbc; /* Pervenche Blue Button */
+      color: white;
+      font-weight: bold;
+    }
+    .btn-buy:hover {
+      background-color: #5b739c;
+      color: white;
+    }
+    .btn-cart {
+      background-color: #fff;
+      color: #c7b091; /* Sand-gold text border */
+      border: 1px solid #c7b091;
+    }
+    .btn-cart:hover {
+      background-color: #f7f3ed;
+      color: #b39369;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 1. NAVIGATION BAR -->
+  <nav class="navbar navbar-expand-lg navbar-dark sticky-top">
+    <div class="container">
+      <a class="navbar-brand fw-bold" href="#">✨ Sparkle & Bead ✨</a>
+      
+      <!-- Search Engine -->
+      <div class="d-flex mx-auto col-md-5 col-8">
+        <input class="form-control me-2 rounded-pill" type="search" id="storeSearch" placeholder="🔍 Search bracelets..." onkeyup="searchFunction()">
+      </div>
+
+      <!-- Cart Tracker Bag -->
+      <button class="btn btn-light position-relative rounded-pill px-3" onclick="alert('Your Shopping Cart has 0 items right now!')">
+        🛒 Bag
+        <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger" id="cartCount">0</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Title Area Banner -->
+  <div class="header-banner">
+    <h1 class="display-5 fw-bold">Sparkle & Bead Co.</h1>
+    <p class="lead">Beautiful, hand-made charm bracelets crafted by a solo artist!</p>
+  </div>
+
+  <!-- MAIN CATALOG DISPLAY -->
+  <div class="container mb-5">
+    <div class="row g-4" id="productGrid">
+
+      <!-- ITEM 1: Rainbow Classic -->
+      <div class="col-md-4 product-item">
+        <div class="product-card p-3">
+          <div class="product-image-box rounded">🌈</div>
+          <h3 class="h5 mt-3 fw-bold text-center product-name">Rainbow Charm</h3>
+          <p class="small text-muted text-center">Bright, colorful beads with silver accent stars.</p>
+          <div class="h4 fw-bold text-center mb-3 price-tag">₹150</div>
+          <div class="d-grid gap-2">
+            <button class="btn btn-cart" onclick="addToCartClick()">Add to Cart</button>
+            <button class="btn btn-buy" onclick="buyNowClick('Rainbow Charm')">Buy Now</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ITEM 2: Cosmic Galaxy -->
+      <div class="col-md-4 product-item">
+        <div class="product-card p-3">
+          <div class="product-image-box rounded">🌙</div>
+          <h3 class="h5 mt-3 fw-bold text-center product-name">Cosmic Galaxy</h3>
+          <p class="small text-muted text-center">Deep purple beads with metallic moon pendants.</p>
+          <div class="h4 fw-bold text-center mb-3 price-tag">₹180</div>
+          <div class="d-grid gap-2">
+            <button class="btn btn-cart" onclick="addToCartClick()">Add to Cart</button>
+            <button class="btn btn-buy" onclick="buyNowClick('Cosmic Galaxy')">Buy Now</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ITEM 3: Pearl Elegance -->
+      <div class="col-md-4 product-item">
+        <div class="product-card p-3">
+          <div class="product-image-box rounded">🦪</div>
+          <h3 class="h5 mt-3 fw-bold text-center product-name">Ocean Pearl</h3>
+          <p class="small text-muted text-center">Elegant glass pearls styled with a gold finish clasp.</p>
+          <div class="h4 fw-bold text-center mb-3 price-tag">₹200</div>
+          <div class="d-grid gap-2">
+            <button class="btn btn-cart" onclick="addToCartClick()">Add to Cart</button>
+            <button class="btn btn-buy" onclick="buyNowClick('Ocean Pearl')">Buy Now</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ITEM 4: Sakura Blossom -->
+      <div class="col-md-4 product-item">
+        <div class="product-card p-3">
+          <div class="product-image-box rounded">🌸</div>
+          <h3 class="h5 mt-3 fw-bold text-center product-name">Sakura Blossom</h3>
+          <p class="small text-muted text-center">Soft pastel pink beads with Japanese floral details.</p>
+          <div class="h4 fw-bold text-center mb-3 price-tag">₹160</div>
+          <div class="d-grid gap-2">
+            <button class="btn btn-cart" onclick="addToCartClick()">Add to Cart</button>
+            <button class="btn btn-buy" onclick="buyNowClick('Sakura Blossom')">Buy Now</button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- INTERACTIVE JAVASCRIPT ACTIONS -->
+  <script>
+    let itemsInCart = 0;
+
+    function addToCartClick() {
+      itemsInCart++;
+      document.getElementById('cartCount').innerText = itemsInCart;
+      alert("✨ Success! Item added to your shopping bag.");
+    }
+
+    function buyNowClick(name) {
+      alert("🚀 Checkout Test: You are opening the checkout page for the '" + name + "'!");
+    }
+
+    function searchFunction() {
+      let input = document.getElementById('storeSearch').value.toLowerCase();
+      let items = document.getElementsByClassName('product-item');
+      
+      for (let i = 0; i < items.length; i++) {
+        let title = items[i].getElementsByClassName('product-name')[0].innerText.toLowerCase();
+        if (title.includes(input)) {
+          items[i].style.display = ""; 
+        } else {
+          items[i].style.display = "none"; 
+        }
+      }
+    }
+  </script>
+</body>
+</html>
